@@ -1,0 +1,23 @@
+[
+    {
+        "id": "1",
+        "trackName": "Night Drive",
+        "artistName": "Sound Lab",
+        "albumName": "After Hours Mix",
+        "durationSeconds": 210
+    },
+    {
+        "id": "2",
+        "trackName": "Green Signal",
+        "artistName": "Neon Waves",
+        "albumName": "Frequency",
+        "durationSeconds": 185
+    },
+    {
+        "id": "3",
+        "trackName": "Digital Dreams",
+        "artistName": "Sound Lab",
+        "albumName": "Frequency",
+        "durationSeconds": 240
+    }
+]

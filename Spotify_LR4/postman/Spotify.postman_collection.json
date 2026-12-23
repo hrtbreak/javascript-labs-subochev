@@ -1,0 +1,144 @@
+{
+    "info": {
+        "name": "Spotify | ЛР4 | Субочев И.Д.",
+        "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+    },
+    "variable": [
+        {
+            "key": "baseUrl",
+            "value": "http://127.0.0.1:3000"
+        },
+        {
+            "key": "trackId",
+            "value": ""
+        }
+    ],
+    "item": [
+        {
+            "name": "01 Список",
+            "request": {
+                "method": "GET",
+                "url": "{{baseUrl}}/api/tracks",
+                "header": []
+            },
+            "event": [
+                {
+                    "listen": "test",
+                    "script": {
+                        "type": "text/javascript",
+                        "exec": ["pm.test(\"HTTP 200\", () => pm.response.to.have.status(200));"]
+                    }
+                }
+            ]
+        },
+        {
+            "name": "02 Добавление",
+            "request": {
+                "method": "POST",
+                "url": "{{baseUrl}}/api/tracks",
+                "header": [
+                    {
+                        "key": "Content-Type",
+                        "value": "application/json"
+                    }
+                ],
+                "body": {
+                    "mode": "raw",
+                    "raw": "{\n  \"trackName\": \"Midnight Session\",\n  \"artistName\": \"Sound Lab\",\n  \"albumName\": \"Lab 04\",\n  \"durationSeconds\": 200\n}"
+                }
+            },
+            "event": [
+                {
+                    "listen": "test",
+                    "script": {
+                        "type": "text/javascript",
+                        "exec": [
+                            "pm.test(\"HTTP 201\", () => pm.response.to.have.status(201));",
+                            "pm.collectionVariables.set(\"trackId\", pm.response.json().id);"
+                        ]
+                    }
+                }
+            ]
+        },
+        {
+            "name": "03 Получение по ID",
+            "request": {
+                "method": "GET",
+                "url": "{{baseUrl}}/api/tracks/{{trackId}}",
+                "header": []
+            },
+            "event": [
+                {
+                    "listen": "test",
+                    "script": {
+                        "type": "text/javascript",
+                        "exec": ["pm.test(\"HTTP 200\", () => pm.response.to.have.status(200));"]
+                    }
+                }
+            ]
+        },
+        {
+            "name": "04 Редактирование",
+            "request": {
+                "method": "PUT",
+                "url": "{{baseUrl}}/api/tracks/{{trackId}}",
+                "header": [
+                    {
+                        "key": "Content-Type",
+                        "value": "application/json"
+                    }
+                ],
+                "body": {
+                    "mode": "raw",
+                    "raw": "{\n  \"trackName\": \"Midnight Session\",\n  \"artistName\": \"Sound Lab\",\n  \"albumName\": \"Lab 04\",\n  \"durationSeconds\": 215\n}"
+                }
+            },
+            "event": [
+                {
+                    "listen": "test",
+                    "script": {
+                        "type": "text/javascript",
+                        "exec": ["pm.test(\"HTTP 200\", () => pm.response.to.have.status(200));"]
+                    }
+                }
+            ]
+        },
+        {
+            "name": "05 Удаление",
+            "request": {
+                "method": "DELETE",
+                "url": "{{baseUrl}}/api/tracks/{{trackId}}",
+                "header": []
+            },
+            "event": [
+                {
+                    "listen": "test",
+                    "script": {
+                        "type": "text/javascript",
+                        "exec": ["pm.test(\"HTTP 200\", () => pm.response.to.have.status(200));"]
+                    }
+                }
+            ]
+        },
+        {
+            "name": "06 Фильтрация",
+            "request": {
+                "method": "GET",
+                "url": "{{baseUrl}}/api/tracks?artistName=Sound%20Lab",
+                "header": []
+            },
+            "event": [
+                {
+                    "listen": "test",
+                    "script": {
+                        "type": "text/javascript",
+                        "exec": [
+                            "pm.test(\"HTTP 200\", () => pm.response.to.have.status(200));",
+                            "pm.test(\"Artist filter\", () => pm.expect(pm.response.json().every(t => t.artistName === \"Sound Lab\")).to.be.true);"
+                        ]
+                    }
+                }
+            ]
+        }
+    ]
+}
