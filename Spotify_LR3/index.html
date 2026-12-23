@@ -1,0 +1,49 @@
+<!doctype html>
+<html lang="ru">
+    <head>
+        <meta charset="utf-8" />
+        <meta name="viewport" content="width=device-width, initial-scale=1" />
+
+        <title>Spotify — альбомы и исполнители</title>
+
+        <link rel="stylesheet" href="vendor/bootstrap.min.css" />
+        <link rel="stylesheet" href="style.css" />
+    </head>
+
+    <body>
+        <aside class="sidebar">
+            <a class="brand" href="#/">Spotify<span>●</span></a>
+
+            <nav aria-label="Главная навигация">
+                <a href="#/" class="nav-item">⌂ <span>Домой</span></a>
+                <a href="#/favorites" class="nav-item">♡ <span>Любимые альбомы</span></a>
+            </nav>
+
+            <div class="library">
+                <p class="overline">ТВОЯ МЕДИАТЕКА</p>
+                <p>Музыка для<br />любого настроения.</p>
+                <a href="#/" class="library-link">Открыть каталог</a>
+            </div>
+
+            <p class="sidebar-note">Учебный проект<br />Субочев Иван · ЛР № 3</p>
+        </aside>
+
+        <div class="shell">
+            <header>
+                <a class="home-link" href="#/">Домой</a>
+                <span class="header-label">Альбомы и исполнители</span>
+                <span class="avatar" title="Субочев Иван">ИС</span>
+            </header>
+
+            <main id="root"></main>
+
+            <footer>
+                Учебный интерфейс в стиле Spotify · Данные и обложки альбомов — Apple Music
+            </footer>
+        </div>
+
+        <div id="announcement" role="status" class="sr-only"></div>
+
+        <script src="app.js" defer></script>
+    </body>
+</html>

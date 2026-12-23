@@ -1,0 +1,12 @@
+{
+    "name": "spotify-albums-subochev",
+    "version": "1.0.0",
+    "private": true,
+    "scripts": {
+        "start": "node tools/server.mjs",
+        "build": "node tools/build.mjs"
+    },
+    "dependencies": {
+        "bootstrap": "5.3.8"
+    }
+}
