@@ -1,0 +1,10 @@
+{
+    "tabWidth": 4,
+    "useTabs": false,
+    "printWidth": 100,
+    "singleQuote": true,
+    "quoteProps": "preserve",
+    "semi": true,
+    "trailingComma": "es5",
+    "endOfLine": "lf"
+}

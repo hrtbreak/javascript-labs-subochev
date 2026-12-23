@@ -1,0 +1,9 @@
+**/node_modules/
+**/vendor/
+**/public/
+**/dist/
+**/.idea/
+**/package-lock.json
+**/spotify/app.js
+**/*.bundle
+**/*.min.*
